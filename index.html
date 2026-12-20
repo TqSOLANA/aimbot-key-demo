@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -39,6 +39,7 @@ p{margin:0 0 20px;color:var(--mute);line-height:1.5}
 .btn{width:100%;padding:15px;font:inherit;font-weight:700;font-size:1.05rem;background:var(--hot);color:#fff;border:0;border-radius:4px;cursor:pointer}
 .btn:hover:not(:disabled){filter:brightness(1.1)}
 .btn:disabled{background:var(--line);color:var(--mute);cursor:not-allowed}
+a.btn{display:block;text-align:center;text-decoration:none}
 .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink);margin-top:12px}
 .btn:focus-visible,.check:focus-visible,.tab:focus-visible,.mini:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 [hidden]{display:none!important}
@@ -117,6 +118,12 @@ p{margin:0 0 20px;color:var(--mute);line-height:1.5}
       <p class="note">Every key is also saved under My keys.</p>
     </section>
 
+    <section id="s6" hidden>
+      <p>Join our Discord server to get keys. This demo does not check membership.</p>
+      <a class="btn" id="dcjoin" href="https://discord.gg/3QgDtZ7Yb" target="_blank" rel="noopener noreferrer">Join Discord server</a>
+      <button class="btn ghost" id="dcok" disabled>I joined (demo only)</button>
+    </section>
+
     <section id="s5" hidden>
       <p>Come back in 24 hours. Your earlier keys stay available under My keys.</p>
       <div class="count"><span>Next key available in</span><b id="cd">24:00:00</b></div>
@@ -133,6 +140,7 @@ p{margin:0 0 20px;color:var(--mute);line-height:1.5}
 
   <div id="p-shop" hidden>
     <p>You have <b id="have">0</b> coins. Earn more with the daily reward.</p>
+    <p class="msg" id="dnote" style="color:var(--hot)" hidden>Join the Discord server in the Key tab to buy keys.</p>
     <div class="item">
       <div><b>Free key</b><small>Instant key, no waiting</small></div>
       <button class="btn" id="buy">Buy for 5 coins</button>
@@ -143,7 +151,7 @@ p{margin:0 0 20px;color:var(--mute);line-height:1.5}
     </div>
   </div>
 </main>
-<p class="demo-notice">Demo only: the timer and verification are simulated. Keys are local placeholders, not real or validated game keys.</p>
+<p class="demo-notice">Demo only: Discord membership is not verified. Keys, coins, and rewards are local placeholders and may not be valid game keys.</p>
 
 <section class="card">
   <h2>My keys</h2>
@@ -157,12 +165,13 @@ p{margin:0 0 20px;color:var(--mute);line-height:1.5}
   var REWARDS = [1,1,2,2,3,3,4], PRICE = 5;
   var $ = function(id){return document.getElementById(id)};
 
-  var st = {coins:0, keys:[], cdEnd:0, lastClaim:0, streak:0, waitEnd:0};
+  var st = {coins:0, keys:[], cdEnd:0, lastClaim:0, streak:0, waitEnd:0, dcAt:0};
   try {
     var raw = JSON.parse(localStorage.getItem(LS));
     if (raw && typeof raw === "object") for (var k in st) if (raw[k] !== undefined) st[k] = raw[k];
   } catch(e){}
   if (!Array.isArray(st.keys)) st.keys = [];
+  function dcValid(){ return st.dcAt && Date.now() - st.dcAt < DAY; }
   function save(){ try { localStorage.setItem(LS, JSON.stringify(st)); } catch(e){} }
   function p2(n){ return (n<10?"0":"") + n; }
   function hms(ms){
@@ -215,7 +224,8 @@ p{margin:0 0 20px;color:var(--mute);line-height:1.5}
   function renderCoins(){
     $("coins").textContent = st.coins + (st.coins === 1 ? " coin" : " coins");
     $("have").textContent = st.coins;
-    $("buy").disabled = st.coins < PRICE;
+    $("dnote").hidden = !!dcValid();
+    $("buy").disabled = st.coins < PRICE || !dcValid();
   }
 
   /* ---- Tabs ---- */
@@ -227,7 +237,7 @@ p{margin:0 0 20px;color:var(--mute);line-height:1.5}
   document.querySelectorAll(".tab").forEach(function(b){ b.onclick = function(){ openTab(b.dataset.t); }; });
 
   /* ---- Key flow ---- */
-  var secs = ["s1","s2","s3","s4","s5"];
+  var secs = ["s1","s2","s3","s4","s5","s6"];
   function show(n){ secs.forEach(function(s,i){ $(s).hidden = i !== n; }); }
 
   var timer;
@@ -248,6 +258,7 @@ p{margin:0 0 20px;color:var(--mute);line-height:1.5}
     timer = setInterval(tick, 200);
   }
   $("start").onclick = function(){
+    if (!dcValid()){ show(5); return; }
     st.waitEnd = Date.now() + WAIT; save();
     runWait();
   };
@@ -259,6 +270,7 @@ p{margin:0 0 20px;color:var(--mute);line-height:1.5}
     setTimeout(function(){
       c.classList.remove("busy"); c.classList.add("done"); $("chkTxt").textContent = "Verified";
       setTimeout(function(){
+        if (!dcValid()){ show(5); return; }
         st.waitEnd = 0;
         var k = makeKey(); addKey(k);
         $("key").textContent = k; show(3);
@@ -277,7 +289,7 @@ p{margin:0 0 20px;color:var(--mute);line-height:1.5}
     var left = st.cdEnd - Date.now();
     if (left <= 0){
       $("fill").style.width = "0"; $("t").textContent = "60 s";
-      show(0); return;
+      route(); return;
     }
     $("cd").textContent = hms(left);
     $("cdfill").style.width = ((DAY-left)/DAY*100) + "%";
@@ -326,7 +338,7 @@ p{margin:0 0 20px;color:var(--mute);line-height:1.5}
 
   /* ---- Shop ---- */
   $("buy").onclick = function(){
-    if (st.coins < PRICE) return;
+    if (st.coins < PRICE || !dcValid()) return;
     st.coins -= PRICE;
     var k = makeKey(); addKey(k);
     $("skey").textContent = k; $("bought").hidden = false;
@@ -334,12 +346,26 @@ p{margin:0 0 20px;color:var(--mute);line-height:1.5}
   };
   $("scopy").onclick = function(){ copyText($("skey").textContent, $("scopy"), "Copy key"); };
 
+  /* ---- Discord gate ---- */
+  function route(){
+    if (st.cdEnd > Date.now()){ show(4); updateCd(); }
+    else if (!dcValid()){ show(5); }
+    else if (st.waitEnd){ runWait(); }
+    else show(0);
+  }
+  $("dcjoin").onclick = function(){ $("dcok").disabled = false; };
+  $("dcok").onclick = function(){
+    st.dcAt = Date.now(); save();
+    $("dcok").disabled = true;
+    renderCoins(); route();
+  };
+
   /* ---- Init ---- */
-  renderList(); renderCoins(); updateDaily();
-  if (st.cdEnd > Date.now()){ show(4); updateCd(); }
-  else if (st.waitEnd){ runWait(); }
+  renderList(); renderCoins(); updateDaily(); route();
   setInterval(function(){
     if (!$("s5").hidden) updateCd();
+    if (!$("s1").hidden && !dcValid()) show(5);
+    renderCoins();
     updateDaily();
   }, 500);
 })();
