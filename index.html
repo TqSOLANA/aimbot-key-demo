@@ -1,0 +1,350 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Get Aimbot Key</title>
+<meta name="claude:search" content="A key page with a coin system. Press Get Aimbot Key, wait one minute, confirm you are not a robot and receive a unique key starting with XCVVB445. Claim daily coin rewards and buy a free key in the shop for 5 coins. Dark crosshair HUD style.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{
+  --bg:#0f1318; --panel:#171d25; --line:#2a3340; --ink:#e8edf3; --mute:#8b97a6;
+  --hot:#ff4a3d; --ok:#4be08a; --gold:#ffd24a;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*,*::before,*::after{box-sizing:inherit}
+html{height:100%}
+body{
+  margin:0; min-height:100%; display:flex; padding:20px;
+  background:var(--bg); color:var(--ink);
+  font-family:"Bahnschrift","Segoe UI",system-ui,sans-serif;
+  background-image:
+    linear-gradient(var(--line) 1px,transparent 1px),
+    linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:48px 48px; background-position:center;
+}
+.wrap{margin:auto;width:100%;max-width:480px;display:grid;gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:26px 28px 28px;position:relative}
+.main::before,.main::after{content:"";position:absolute;width:18px;height:18px;border:2px solid var(--hot)}
+.main::before{top:-2px;left:-2px;border-right:0;border-bottom:0}
+.main::after{bottom:-2px;right:-2px;border-left:0;border-top:0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+h1{font-size:1.6rem;margin:0;font-weight:700}
+h2{font-size:1.05rem;margin:0 0 12px}
+.coins{color:var(--gold);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-weight:700;font-size:.9rem;white-space:nowrap}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:0 -28px 22px;padding:0 28px}
+.tab{font:inherit;background:none;border:0;color:var(--mute);padding:10px 12px;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tab[aria-selected=true]{color:var(--ink);border-color:var(--hot)}
+p{margin:0 0 20px;color:var(--mute);line-height:1.5}
+.btn{width:100%;padding:15px;font:inherit;font-weight:700;font-size:1.05rem;background:var(--hot);color:#fff;border:0;border-radius:4px;cursor:pointer}
+.btn:hover:not(:disabled){filter:brightness(1.1)}
+.btn:disabled{background:var(--line);color:var(--mute);cursor:not-allowed}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink);margin-top:12px}
+.btn:focus-visible,.check:focus-visible,.tab:focus-visible,.mini:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+[hidden]{display:none!important}
+.bar{height:8px;background:var(--bg);border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--hot)}
+.count{display:flex;justify-content:space-between;margin:0 0 10px;color:var(--mute);font-size:.95rem}
+.count b{color:var(--ink);font-variant-numeric:tabular-nums}
+.check{display:flex;align-items:center;gap:14px;width:100%;padding:16px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:4px;cursor:pointer;text-align:left}
+.box{width:26px;height:26px;border:2px solid var(--mute);border-radius:4px;flex:none;display:grid;place-items:center}
+.box svg{width:16px;height:16px;opacity:0}
+.check.busy .box{border-color:var(--hot);border-top-color:transparent;border-radius:50%;animation:spin .7s linear infinite}
+.check.done .box{border-color:var(--ok);background:var(--ok)}
+.check.done .box svg{opacity:1}
+@keyframes spin{to{transform:rotate(360deg)}}
+.key{font-family:ui-monospace,Consolas,monospace;font-size:1.05rem;word-break:break-all;background:var(--bg);border:1px dashed var(--ok);border-radius:4px;padding:16px;color:var(--ok);user-select:all;margin-bottom:12px}
+.note{margin:14px 0 0;font-size:.85rem}
+.days{display:grid;grid-template-columns:repeat(auto-fit,minmax(48px,1fr));gap:8px;margin-bottom:18px}
+.chip{background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:8px 4px;text-align:center;display:grid;gap:2px}
+.chip b{color:var(--gold);font-size:1rem}
+.chip span{color:var(--mute);font-size:.72rem}
+.chip.claimed{opacity:.45}
+.chip.next{border-color:var(--gold)}
+.msg{margin:12px 0 0;color:var(--ok);min-height:1.2em}
+.item{display:flex;align-items:center;justify-content:space-between;gap:14px;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:16px}
+.item small{display:block;color:var(--mute);margin-top:2px}
+.item .btn{width:auto;padding:12px 16px;font-size:.95rem;white-space:nowrap}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}
+.row .k{font-family:ui-monospace,Consolas,monospace;font-size:.88rem;word-break:break-all;color:var(--ok)}
+.mini{font:inherit;font-size:.85rem;background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:6px 12px;cursor:pointer;flex:none}
+.mini:hover{border-color:var(--ink)}
+.empty{margin:0;font-size:.95rem}
+.demo-notice{margin:0;color:var(--gold);font-size:.84rem;text-align:center}
+@media (prefers-reduced-motion:reduce){.check.busy .box{animation-duration:2s}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<main class="card main">
+  <div class="top">
+    <h1>Get Aimbot Key</h1>
+    <div class="coins" id="coins">0 coins</div>
+  </div>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab" role="tab" data-t="key" aria-selected="true">Key</button>
+    <button class="tab" role="tab" data-t="daily" aria-selected="false">Daily reward</button>
+    <button class="tab" role="tab" data-t="shop" aria-selected="false">Shop</button>
+  </nav>
+
+  <div id="p-key">
+    <section id="s1">
+      <p>Press the button, wait one minute and confirm you are human. Then your key appears.</p>
+      <button class="btn" id="start">Get Aimbot Key</button>
+    </section>
+
+    <section id="s2" hidden>
+      <p>Generating your key. The timer keeps running while you visit the shop or the daily reward.</p>
+      <div class="count"><span>Time remaining</span><b id="t">60 s</b></div>
+      <div class="bar"><i id="fill"></i></div>
+    </section>
+
+    <section id="s3" hidden>
+      <p>Wait is over. Confirm that you are not a robot to reveal your key.</p>
+      <button class="check" id="chk" type="button" aria-live="polite">
+        <span class="box"><svg viewBox="0 0 16 16" fill="none" stroke="#0f1318" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>
+        <span id="chkTxt">I am not a robot</span>
+      </button>
+    </section>
+
+    <section id="s4" hidden>
+      <p>Your key is ready.</p>
+      <div class="key" id="key"></div>
+      <button class="btn" id="copy">Copy key</button>
+      <button class="btn ghost" id="again">Get a new key</button>
+      <p class="note">Every key is also saved under My keys.</p>
+    </section>
+
+    <section id="s5" hidden>
+      <p>Come back in 24 hours. Your earlier keys stay available under My keys.</p>
+      <div class="count"><span>Next key available in</span><b id="cd">24:00:00</b></div>
+      <div class="bar"><i id="cdfill"></i></div>
+    </section>
+  </div>
+
+  <div id="p-daily" hidden>
+    <p id="dinfo"></p>
+    <div class="days" id="chips"></div>
+    <button class="btn" id="claim">Claim reward</button>
+    <p class="msg" id="dmsg" aria-live="polite"></p>
+  </div>
+
+  <div id="p-shop" hidden>
+    <p>You have <b id="have">0</b> coins. Earn more with the daily reward.</p>
+    <div class="item">
+      <div><b>Free key</b><small>Instant key, no waiting</small></div>
+      <button class="btn" id="buy">Buy for 5 coins</button>
+    </div>
+    <div id="bought" hidden style="margin-top:16px">
+      <div class="key" id="skey"></div>
+      <button class="btn ghost" id="scopy" style="margin-top:0">Copy key</button>
+    </div>
+  </div>
+</main>
+<p class="demo-notice">Demo only: the timer and verification are simulated. Keys are local placeholders, not real or validated game keys.</p>
+
+<section class="card">
+  <h2>My keys</h2>
+  <div id="list"></div>
+</section>
+</div>
+
+<script>
+(function(){
+  var DAY = 864e5, WAIT = 60000, PREFIX = "XCVVB445-", LS = "aimbotKeyState";
+  var REWARDS = [1,1,2,2,3,3,4], PRICE = 5;
+  var $ = function(id){return document.getElementById(id)};
+
+  var st = {coins:0, keys:[], cdEnd:0, lastClaim:0, streak:0, waitEnd:0};
+  try {
+    var raw = JSON.parse(localStorage.getItem(LS));
+    if (raw && typeof raw === "object") for (var k in st) if (raw[k] !== undefined) st[k] = raw[k];
+  } catch(e){}
+  if (!Array.isArray(st.keys)) st.keys = [];
+  function save(){ try { localStorage.setItem(LS, JSON.stringify(st)); } catch(e){} }
+  function p2(n){ return (n<10?"0":"") + n; }
+  function hms(ms){
+    var s = Math.max(0, Math.ceil(ms/1000));
+    return p2(Math.floor(s/3600)) + ":" + p2(Math.floor(s%3600/60)) + ":" + p2(s%60);
+  }
+
+  function makeKey(){
+    var chars = "abcdefghijklmnopqrstuvwxyz0123456789";
+    var len = 14 + (crypto.getRandomValues(new Uint8Array(1))[0] % 8);
+    var r = crypto.getRandomValues(new Uint8Array(len)), out = "";
+    for (var i=0;i<len;i++) out += chars[r[i] % chars.length];
+    return PREFIX + out;
+  }
+
+  function copyText(text, btn, label){
+    function ok(){ btn.textContent = "Copied"; setTimeout(function(){ btn.textContent = label; }, 1500); }
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); ok(); } catch(e){}
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok, fallback);
+    else fallback();
+  }
+
+  /* ---- My keys ---- */
+  function renderList(){
+    var box = $("list"); box.textContent = "";
+    if (!st.keys.length){
+      var e = document.createElement("p"); e.className = "empty"; e.textContent = "No keys yet."; box.appendChild(e); return;
+    }
+    st.keys.forEach(function(o){
+      var row = document.createElement("div"); row.className = "row";
+      var s = document.createElement("span"); s.className = "k"; s.textContent = o.k;
+      var b = document.createElement("button"); b.className = "mini"; b.textContent = "Copy";
+      b.onclick = function(){ copyText(o.k, b, "Copy"); };
+      row.appendChild(s); row.appendChild(b); box.appendChild(row);
+    });
+  }
+  function addKey(k){
+    st.keys.unshift({k:k, t:Date.now()});
+    st.keys = st.keys.slice(0, 20);
+    save(); renderList();
+  }
+
+  /* ---- Coins ---- */
+  function renderCoins(){
+    $("coins").textContent = st.coins + (st.coins === 1 ? " coin" : " coins");
+    $("have").textContent = st.coins;
+    $("buy").disabled = st.coins < PRICE;
+  }
+
+  /* ---- Tabs ---- */
+  var tabs = ["key","daily","shop"];
+  function openTab(name){
+    tabs.forEach(function(t){ $("p-"+t).hidden = t !== name; });
+    document.querySelectorAll(".tab").forEach(function(b){ b.setAttribute("aria-selected", b.dataset.t === name); });
+  }
+  document.querySelectorAll(".tab").forEach(function(b){ b.onclick = function(){ openTab(b.dataset.t); }; });
+
+  /* ---- Key flow ---- */
+  var secs = ["s1","s2","s3","s4","s5"];
+  function show(n){ secs.forEach(function(s,i){ $(s).hidden = i !== n; }); }
+
+  var timer;
+  function runWait(){
+    show(1);
+    clearInterval(timer);
+    function tick(){
+      var left = Math.max(0, st.waitEnd - Date.now());
+      $("t").textContent = Math.ceil(left/1000) + " s";
+      $("fill").style.width = ((WAIT-left)/WAIT*100) + "%";
+      if (left === 0){
+        clearInterval(timer);
+        $("chk").className = "check"; $("chkTxt").textContent = "I am not a robot";
+        show(2);
+      }
+    }
+    tick();
+    timer = setInterval(tick, 200);
+  }
+  $("start").onclick = function(){
+    st.waitEnd = Date.now() + WAIT; save();
+    runWait();
+  };
+
+  $("chk").onclick = function(){
+    var c = $("chk");
+    if (c.classList.contains("busy") || c.classList.contains("done")) return;
+    c.classList.add("busy"); $("chkTxt").textContent = "Verifying...";
+    setTimeout(function(){
+      c.classList.remove("busy"); c.classList.add("done"); $("chkTxt").textContent = "Verified";
+      setTimeout(function(){
+        st.waitEnd = 0;
+        var k = makeKey(); addKey(k);
+        $("key").textContent = k; show(3);
+      }, 500);
+    }, 1400 + Math.random()*900);
+  };
+
+  $("copy").onclick = function(){ copyText($("key").textContent, $("copy"), "Copy key"); };
+
+  $("again").onclick = function(){
+    st.cdEnd = Date.now() + DAY; save();
+    show(4); updateCd();
+  };
+
+  function updateCd(){
+    var left = st.cdEnd - Date.now();
+    if (left <= 0){
+      $("fill").style.width = "0"; $("t").textContent = "60 s";
+      show(0); return;
+    }
+    $("cd").textContent = hms(left);
+    $("cdfill").style.width = ((DAY-left)/DAY*100) + "%";
+  }
+
+  /* ---- Daily reward ---- */
+  function eff(){ return (st.lastClaim && Date.now() - st.lastClaim > 2*DAY) ? 0 : st.streak; }
+  function canClaim(){ return !st.lastClaim || Date.now() - st.lastClaim >= DAY; }
+  var sig = "";
+
+  function buildChips(){
+    var e = eff(), c = canClaim(), n = REWARDS.length;
+    var cur = c ? e % n : -1;
+    var done = c ? e % n : (e > 0 ? ((e-1) % n) + 1 : 0);
+    var box = $("chips"); box.textContent = "";
+    REWARDS.forEach(function(r,i){
+      var d = document.createElement("div"); d.className = "chip";
+      if (i === cur) d.classList.add("next");
+      else if (i < done) d.classList.add("claimed");
+      var b = document.createElement("b"); b.textContent = "+" + r;
+      var s = document.createElement("span"); s.textContent = "Day " + (i+1);
+      d.appendChild(b); d.appendChild(s); box.appendChild(d);
+    });
+  }
+
+  function updateDaily(){
+    var e = eff(), c = canClaim(), n = REWARDS.length, cur = e % n;
+    var now = c + ":" + e;
+    if (now !== sig){ sig = now; buildChips(); }
+    $("dinfo").textContent = c
+      ? "Day " + (cur+1) + " reward is ready. The reward grows over the week and resets after day 7."
+      : "Claimed. Come back for day " + (cur+1) + ".";
+    $("claim").disabled = !c;
+    $("claim").textContent = c
+      ? "Claim +" + REWARDS[cur] + (REWARDS[cur] === 1 ? " coin" : " coins")
+      : "Next reward in " + hms(st.lastClaim + DAY - Date.now());
+  }
+
+  $("claim").onclick = function(){
+    if (!canClaim()) return;
+    var e = eff(), r = REWARDS[e % REWARDS.length];
+    st.coins += r; st.streak = e + 1; st.lastClaim = Date.now(); save();
+    $("dmsg").textContent = "+" + r + (r === 1 ? " coin" : " coins") + " added.";
+    renderCoins(); updateDaily();
+  };
+
+  /* ---- Shop ---- */
+  $("buy").onclick = function(){
+    if (st.coins < PRICE) return;
+    st.coins -= PRICE;
+    var k = makeKey(); addKey(k);
+    $("skey").textContent = k; $("bought").hidden = false;
+    renderCoins();
+  };
+  $("scopy").onclick = function(){ copyText($("skey").textContent, $("scopy"), "Copy key"); };
+
+  /* ---- Init ---- */
+  renderList(); renderCoins(); updateDaily();
+  if (st.cdEnd > Date.now()){ show(4); updateCd(); }
+  else if (st.waitEnd){ runWait(); }
+  setInterval(function(){
+    if (!$("s5").hidden) updateCd();
+    updateDaily();
+  }, 500);
+})();
+</script>
+</body>
+</html>
+
+
